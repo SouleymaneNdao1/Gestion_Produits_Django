@@ -1,0 +1,65 @@
+{% extends 'products/base.html' %}
+
+{% block title %}Accueil - Gestion de Produits{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="container">
+        <h1 class="hero-title fade-in">Gérez vos produits en toute simplicité</h1>
+        <p class="hero-subtitle">Une plateforme moderne et intuitive pour gérer votre catalogue de produits et catégories.</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Statistiques -->
+    <div class="stats-grid fade-in">
+        <div class="stat-card">
+            <div class="stat-value">{{ total_produits }}</div>
+            <div class="stat-label">Produits</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ total_categories }}</div>
+            <div class="stat-label">Catégories</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{% if categorie_top %}{{ categorie_top.nb_produits }}{% else %}0{% endif %}</div>
+            <div class="stat-label">{% if categorie_top %}{{ categorie_top.nom }}{% else %}Catégorie top{% endif %}</div>
+        </div>
+    </div>
+
+    <!-- Actions rapides -->
+    <div style="margin-top: 4rem;">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Actions rapides</h2>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'produit_create' %}" class="btn btn-primary"> Ajouter un produit</a>
+            <a href="{% url 'categorie_create' %}" class="btn btn-primary"> Ajouter une catégorie</a>
+            <a href="{% url 'produit_list' %}" class="btn btn-secondary">Voir tous les produits</a>
+            <a href="{% url 'categorie_list' %}" class="btn btn-secondary">Voir toutes les catégories</a>
+        </div>
+    </div>
+
+    <!-- Produits récents -->
+    {% if produits_recents %}
+    <div style="margin-top: 4rem;">
+        <h2>Produits récents</h2>
+        <div class="product-grid">
+            {% for produit in produits_recents %}
+            <div class="product-card fade-in">
+                <div class="product-body">
+                    <span class="product-category">{{ produit.categorie.nom }}</span>
+                    <h3 class="product-title">{{ produit.nom }}</h3>
+                    <p class="product-description">{{ produit.description|default:"Aucune description" }}</p>
+                    <div class="product-footer">
+                        <span class="product-price">{{ produit.prix }}€</span>
+                        <div class="product-actions">
+                            <a href="{% url 'produit_update' produit.id %}" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Modifier</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

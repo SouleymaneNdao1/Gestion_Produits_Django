@@ -1,0 +1,43 @@
+{% extends 'products/base.html' %}
+
+{% block title %}Supprimer {{ produit.nom }}{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 3rem; max-width: 600px;">
+    <div style="margin-bottom: 2rem;">
+        <a href="{% url 'produit_list' %}" style="color: var(--color-text-muted);">← Retour</a>
+    </div>
+
+    <div class="card fade-in" style="border-left: 4px solid var(--color-danger);">
+        <h1 style="color: var(--color-danger);">Supprimer ce produit ?</h1>
+
+        <div style="margin: 2rem 0;">
+            <p style="font-size: 1.1rem; color: var(--color-text); margin-bottom: 1rem;">
+                Êtes-vous sûr de vouloir supprimer le produit :
+            </p>
+            <div style="background: var(--color-bg); padding: 1.5rem; border-radius: var(--radius-md); margin: 1.5rem 0;">
+                <p style="font-size: 1.3rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">
+                    {{ produit.nom }}
+                </p>
+                <p style="color: var(--color-text-muted); margin-bottom: 0.5rem;">
+                    Catégorie: {{ produit.categorie.nom }}
+                </p>
+                <p style="font-size: 1.5rem; font-weight: 800; color: var(--color-primary);">
+                    Prix: {{ produit.prix }}€
+                </p>
+            </div>
+            <p style="color: var(--color-danger); font-weight: 600;">
+                 Cette action est irréversible.
+            </p>
+        </div>
+
+        <form method="post" style="margin-top: 2rem;">
+            {% csrf_token %}
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-danger" style="flex: 1;">Oui, supprimer</button>
+                <a href="{% url 'produit_list' %}" class="btn btn-secondary" style="flex: 1;">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

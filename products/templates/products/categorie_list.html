@@ -1,0 +1,36 @@
+{% extends 'products/base.html' %}
+
+{% block title %}Liste des catégories{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 3rem;">
+    <div class="header-actions">
+        <h1>Catégories de produits</h1>
+        <a href="{% url 'categorie_create' %}" class="btn btn-primary"> Nouvelle catégorie</a>
+    </div>
+
+    {% if categories %}
+    <div class="category-grid">
+        {% for categorie in categories %}
+        <div class="category-card fade-in">
+            <h3 class="category-title">{{ categorie.nom }}</h3>
+            <p class="category-count">{{ categorie.nb_produits }} produit(s)</p>
+            <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">
+                {{ categorie.description|default:"Aucune description"|truncatewords:15 }}
+            </p>
+            <div class="category-actions">
+                <a href="{% url 'categorie_update' categorie.id %}" class="btn btn-secondary" style="flex: 1;">Modifier</a>
+                <a href="{% url 'categorie_delete' categorie.id %}" class="btn btn-danger">Supprimer</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3 class="empty-state-title">Aucune catégorie trouvée</h3>
+        <p>Commencez par créer votre première catégorie.</p>
+        <a href="{% url 'categorie_create' %}" class="btn btn-primary" style="margin-top: 1.5rem;"> Créer une catégorie</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

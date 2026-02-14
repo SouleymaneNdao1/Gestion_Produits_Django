@@ -1,0 +1,27 @@
+{% extends 'products/base.html' %}
+
+{% block title %}{{ action }} une catégorie{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 3rem; max-width: 700px;">
+    <div style="margin-bottom: 2rem;">
+        <a href="{% url 'categorie_list' %}" style="color: var(--color-text-muted);">← Retour</a>
+    </div>
+
+    <div class="card fade-in">
+        <h1>{{ action }} une catégorie</h1>
+
+        <form method="post" style="margin-top: 2rem;">
+            {% csrf_token %}
+            {{ form.as_p }}
+            
+            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                    {{ action }} la catégorie
+                </button>
+                <a href="{% url 'categorie_list' %}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
